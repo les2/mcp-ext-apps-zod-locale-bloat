@@ -1,0 +1,19 @@
+{
+  "name": "mcp-ext-apps-zod-locale-bloat",
+  "private": true,
+  "type": "module",
+  "description": "Minimal reproduction: @modelcontextprotocol/ext-apps consumers ship all ~50 zod v4 locale files in browser bundles.",
+  "scripts": {
+    "build": "vite build",
+    "build:fixed": "USE_PLUGIN=1 vite build -- --outDir=dist-fixed",
+    "compare": "npm run build && npm run build:fixed && node compare.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/ext-apps": "1.7.1",
+    "@modelcontextprotocol/sdk": "1.29.0",
+    "zod": "4.4.3"
+  },
+  "devDependencies": {
+    "vite": "^8.0.0"
+  }
+}
